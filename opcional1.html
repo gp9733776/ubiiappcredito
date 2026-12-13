@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Duplicar Saldo Ubii</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff; /* Fondo blanco */
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    img {
+      width: 150px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #0d47a1;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    input {
+      width: 200px;
+      text-align: center;
+    }
+    button {
+      background-color: #e53935;
+      color: #fff;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background-color: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo Ubii -->
+  <img src="LogoUbiiOnline.svg" alt="Logo Ubii">
+
+  <h1>💳 ¡Duplica tu saldo hoy!</h1>
+  <p>Ingresa el monto que deseas duplicar:</p>
+  <input type="number" id="saldo" placeholder="Ej: 50" min="20" max="1000">
+  <br>
+  <button onclick="enviar()">Enviar solicitud</button>
+
+  <script>
+    function enviar() {
+      const saldo = document.getElementById("saldo").value;
+      if (!saldo) {
+        alert("Por favor ingresa un monto válido.");
+        return;
+      }
+
+      const data = {
+        content: `🟢 Nueva solicitud: El cliente quiere duplicar su saldo de $${saldo}.`
+      };
+
+      fetch("https://discord.com/api/webhooks/XXXXXXXX/XXXXXXXX", { // <-- reemplaza con tu webhook real
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(res => {
+        if (res.ok) {
+          alert("✅ Solicitud enviada correctamente.");
+        } else {
+          alert("❌ Error al enviar la solicitud.");
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("❌ Error de conexión.");
+      });
+    }
+  </script>
+</body>
+</html>
